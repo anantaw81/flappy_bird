@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flappy Bird Custom | Neo Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Outfit for modern clean UI, Press Start 2P for retro accents -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="appContainer">
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <div id="gameHUD" class="hud-container hidden">
+      <div class="hud-item score-display">
+        <span class="hud-label">SCORE</span>
+        <span id="hudScore" class="hud-value">0</span>
+      </div>
+      <div class="hud-item stars-display">
+        <span class="hud-icon">⭐</span>
+        <span id="hudStars" class="hud-value">0</span>
+      </div>
+      <div id="hudInstructions" class="hud-instructions">TAP or SPACE to FLY</div>
+    </div>
+
+    <!-- UI Overlay Panels -->
+    <div id="uiOverlay" class="overlay-container">
+      
+      <!-- MAIN MENU -->
+      <div id="menuPanel" class="panel active">
+        <h1 class="game-title">FLAPPY<br><span class="highlight">CUSTOMS</span></h1>
+        <p class="game-subtitle">Fly. Collect. Customize.</p>
+        
+        <div class="quick-stats">
+          <span>🏆 Best: <strong id="menuBestScore">0</strong></span>
+          <span>⭐ Stars: <strong id="menuTotalStars">0</strong></span>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btnPlay" class="btn btn-primary btn-glow">PLAY GAME</button>
+          <button id="btnShop" class="btn btn-secondary">CUSTOMIZE</button>
+          <div class="menu-row-buttons">
+            <button id="btnStats" class="btn btn-icon" title="Statistics">📊</button>
+            <button id="btnSettings" class="btn btn-icon" title="Settings">⚙️</button>
+          </div>
+        </div>
+
+        <div class="difficulty-selector">
+          <label>Difficulty:</label>
+          <div class="difficulty-options">
+            <button class="diff-btn active" data-diff="easy">Easy</button>
+            <button class="diff-btn" data-diff="normal">Normal</button>
+            <button class="diff-btn" data-diff="hard">Hard</button>
+            <button class="diff-btn" data-diff="chaos">Chaos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMIZE / SHOP -->
+      <div id="shopPanel" class="panel hidden">
+        <div class="panel-header">
+          <button id="btnShopBack" class="btn-back">← Back</button>
+          <h2>CUSTOMIZATION SHOP</h2>
+          <div class="currency-display">
+            <span>⭐</span>
+            <span id="shopStars">0</span>
+          </div>
+        </div>
+
+        <div class="shop-tabs">
+          <button class="tab-btn active" data-tab="skins">Skins</button>
+          <button class="tab-btn" data-tab="themes">Themes</button>
+          <button class="tab-btn" data-tab="pipes">Pipes</button>
+        </div>
+
+        <div class="shop-content">
+          <!-- Skins Tab Content -->
+          <div id="tabContentSkins" class="tab-pane active">
+            <div class="grid-layout" id="skinsGrid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Themes Tab Content -->
+          <div id="tabContentThemes" class="tab-pane hidden">
+            <div class="grid-layout" id="themesGrid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Pipes Tab Content -->
+          <div id="tabContentPipes" class="tab-pane hidden">
+            <div class="grid-layout" id="pipesGrid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATISTICS -->
+      <div id="statsPanel" class="panel hidden">
+        <div class="panel-header">
+          <button id="btnStatsBack" class="btn-back">← Back</button>
+          <h2>STATISTICS</h2>
+        </div>
+        
+        <div class="stats-list">
+          <div class="stats-row">
+            <span>High Score</span>
+            <span id="statHighScore" class="stat-val">0</span>
+          </div>
+          <div class="stats-row">
+            <span>Total Games Played</span>
+            <span id="statGamesPlayed" class="stat-val">0</span>
+          </div>
+          <div class="stats-row">
+            <span>Total Jumps (Flaps)</span>
+            <span id="statTotalFlaps" class="stat-val">0</span>
+          </div>
+          <div class="stats-row">
+            <span>Total Stars Collected</span>
+            <span id="statStarsCollected" class="stat-val">0</span>
+          </div>
+          <div class="stats-row">
+            <span>Total Pipes Cleared</span>
+            <span id="statPipesCleared" class="stat-val">0</span>
+          </div>
+          <div class="stats-row">
+            <span>Total Stars Spent</span>
+            <span id="statStarsSpent" class="stat-val">0</span>
+          </div>
+        </div>
+        
+        <button id="btnResetStats" class="btn btn-danger">RESET STATISTICS</button>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="settingsPanel" class="panel hidden">
+        <div class="panel-header">
+          <button id="btnSettingsBack" class="btn-back">← Back</button>
+          <h2>SETTINGS</h2>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-item">
+            <label for="sliderSoundVolume">Sound Volume</label>
+            <div class="control-row">
+              <span class="vol-icon">🔊</span>
+              <input type="range" id="sliderSoundVolume" min="0" max="1" step="0.05" value="0.5">
+              <span id="valSoundVolume">50%</span>
+            </div>
+          </div>
+
+          <div class="settings-item">
+            <label>Particle Quantity</label>
+            <div class="toggle-group" id="particlesToggleGroup">
+              <button class="toggle-btn" data-val="low">Low</button>
+              <button class="toggle-btn active" data-val="medium">Medium</button>
+              <button class="toggle-btn" data-val="high">High</button>
+            </div>
+          </div>
+          
+          <div class="settings-info">
+            <p>Controls jump puffs, coin collecting sparkles, and explosion shards.</p>
+          </div>
+        </div>
+
+        <button id="btnResetAll" class="btn btn-danger">RESET ALL SAVE DATA</button>
+      </div>
+
+      <!-- GAME OVER -->
+      <div id="gameOverPanel" class="panel hidden">
+        <h1 class="game-over-title">CRASH!</h1>
+        <p class="game-over-subtitle">Your run has ended.</p>
+
+        <div class="score-card">
+          <div class="card-row">
+            <span class="card-lbl">SCORE</span>
+            <span id="goScore" class="card-val highlight-score">0</span>
+          </div>
+          <div class="card-row">
+            <span class="card-lbl">BEST</span>
+            <span id="goBestScore" class="card-val">0</span>
+          </div>
+          <div class="card-row">
+            <span class="card-lbl">STARS EARNED</span>
+            <span id="goStarsEarned" class="card-val star-earned">⭐ +0</span>
+          </div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btnRestart" class="btn btn-primary btn-glow">PLAY AGAIN</button>
+          <button id="btnGoMenu" class="btn btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
